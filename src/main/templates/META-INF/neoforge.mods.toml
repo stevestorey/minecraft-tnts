@@ -40,7 +40,7 @@ displayName="${mod_name}" #mandatory
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Example mod description.
+Charlotte's TNT — adds new variants of TNT, from extra-destructive blasts to model-shaped explosions.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
