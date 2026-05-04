@@ -84,7 +84,10 @@ The blockstate + block-model files still live where they always did.
   factory using the `(EntityType, Level)` super constructor and set fuse /
   position / motion manually.
 - `explosionPower` is **private with no setter** — override `explode()`
-  to call `level().explode(...)` with your own power instead.
+  to call `level().explode(...)` with your own power, or skip vanilla
+  entirely (see `docs/explosion-techniques.md`). Mega TNT now does the
+  latter — its `explode()` is a custom block-sphere sweep, not a vanilla
+  explosion.
 - `owner` is also private with no setter, so subclasses lose kill credit
   unless you bring in reflection or an access transformer. We've punted
   on this for now.
@@ -138,6 +141,13 @@ are structured):
 ```
 ~/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.11_client.jar
 ```
+
+## Deeper notes
+
+- [`docs/explosion-techniques.md`](docs/explosion-techniques.md) —
+  vanilla `level().explode(...)` vs. custom block-sphere sweeps,
+  performance tradeoffs, the `Block.UPDATE_CLIENTS` trick, unbreakable
+  filtering thresholds, and sound/particle conventions.
 
 ## Things deliberately not done yet
 
