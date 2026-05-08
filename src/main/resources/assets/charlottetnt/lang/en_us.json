@@ -2,5 +2,8 @@
   "itemGroup.charlottetnt": "Charlotte's TNT",
 
   "block.charlottetnt.mega_tnt": "Mega TNT",
-  "entity.charlottetnt.primed_mega_tnt": "Primed Mega TNT"
+  "entity.charlottetnt.primed_mega_tnt": "Primed Mega TNT",
+
+  "block.charlottetnt.mansion_tnt": "Mansion TNT",
+  "entity.charlottetnt.primed_mansion_tnt": "Primed Mansion TNT"
 }

@@ -1,7 +1,9 @@
 package dev.stevestorey.charlottetnt;
 
 import com.mojang.logging.LogUtils;
+import dev.stevestorey.charlottetnt.block.MansionTntBlock;
 import dev.stevestorey.charlottetnt.block.MegaTntBlock;
+import dev.stevestorey.charlottetnt.entity.PrimedMansionTnt;
 import dev.stevestorey.charlottetnt.entity.PrimedMegaTnt;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -55,6 +57,26 @@ public class CharlotteTnt {
                             Identifier.fromNamespaceAndPath(MODID, "primed_mega_tnt")))
     );
 
+    // ----- MansionTNT -----
+    public static final DeferredBlock<MansionTntBlock> MANSION_TNT = BLOCKS.registerBlock(
+            "mansion_tnt",
+            MansionTntBlock::new,
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.TNT)
+    );
+
+    public static final DeferredItem<BlockItem> MANSION_TNT_ITEM = ITEMS.registerSimpleBlockItem(MANSION_TNT);
+
+    public static final DeferredHolder<EntityType<?>, EntityType<PrimedMansionTnt>> PRIMED_MANSION_TNT = ENTITY_TYPES.register(
+            "primed_mansion_tnt",
+            () -> EntityType.Builder.<PrimedMansionTnt>of(PrimedMansionTnt::new, MobCategory.MISC)
+                    .fireImmune()
+                    .sized(0.98F, 0.98F)
+                    .clientTrackingRange(10)
+                    .updateInterval(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                            Identifier.fromNamespaceAndPath(MODID, "primed_mansion_tnt")))
+    );
+
     // ----- Creative tab -----
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CHARLOTTE_TAB =
             CREATIVE_MODE_TABS.register("charlotte_tab", () -> CreativeModeTab.builder()
@@ -63,6 +85,7 @@ public class CharlotteTnt {
                     .icon(() -> MEGA_TNT_ITEM.get().getDefaultInstance())
                     .displayItems((parameters, output) -> {
                         output.accept(MEGA_TNT_ITEM.get());
+                        output.accept(MANSION_TNT_ITEM.get());
                     })
                     .build());
 
